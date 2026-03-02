@@ -1,0 +1,95 @@
+{
+  "mcpServers": {
+    "email": {
+      "command": "node",
+      "args": ["mcp-servers/email-mcp/index.js"],
+      "cwd": ".",
+      "env": {},
+      "disabled": false,
+      "autoApprove": []
+    },
+    "browser": {
+      "command": "node",
+      "args": ["mcp-servers/browser-mcp/index.js"],
+      "cwd": ".",
+      "env": {
+        "BROWSER_HEADLESS": "true"
+      },
+      "disabled": false,
+      "autoApprove": []
+    },
+    "social": {
+      "command": "node",
+      "args": ["mcp-servers/social-mcp/index.js"],
+      "cwd": ".",
+      "env": {},
+      "disabled": false,
+      "autoApprove": []
+    },
+    "odoo": {
+      "command": "node",
+      "args": ["mcp-servers/odoo-mcp/index.js"],
+      "cwd": ".",
+      "env": {
+        "ODOO_URL": "${ODOO_URL}",
+        "ODOO_DB": "${ODOO_DB}",
+        "ODOO_USERNAME": "${ODOO_USERNAME}",
+        "ODOO_PASSWORD": "${ODOO_PASSWORD}"
+      },
+      "disabled": true,
+      "autoApprove": []
+    }
+  },
+  "watchers": {
+    "gmail": {
+      "command": "python",
+      "args": ["watchers/gmail_watcher.py"],
+      "cwd": ".",
+      "enabled": true,
+      "pollInterval": 60
+    },
+    "whatsapp": {
+      "command": "python",
+      "args": ["watchers/whatsapp_watcher.py"],
+      "cwd": ".",
+      "enabled": false,
+      "pollInterval": 30
+    },
+    "filesystem": {
+      "command": "python",
+      "args": ["watchers/filesystem_watcher.py"],
+      "cwd": ".",
+      "enabled": true,
+      "watchDirectories": ["~/Downloads", "~/Documents"]
+    },
+    "finance": {
+      "command": "python",
+      "args": ["watchers/finance_watcher.py"],
+      "cwd": ".",
+      "enabled": true,
+      "pollInterval": 300
+    }
+  },
+  "orchestrator": {
+    "healthCheckInterval": 30,
+    "vaultProcessInterval": 10,
+    "maxConcurrentTasks": 3,
+    "taskMaxRetries": 3,
+    "autoApproveLowPriority": false
+  },
+  "ceoBriefing": {
+    "autoGenerate": true,
+    "generateDay": "monday",
+    "generateHour": 8,
+    "recipients": ["ceo@company.com"],
+    "includeSections": ["email", "finance", "social", "tasks", "system_health"]
+  },
+  "thresholds": {
+    "cpuCritical": 90,
+    "cpuWarning": 70,
+    "memoryCritical": 90,
+    "memoryWarning": 70,
+    "diskCritical": 90,
+    "diskWarning": 80
+  }
+}
